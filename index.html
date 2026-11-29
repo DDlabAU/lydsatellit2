@@ -572,6 +572,19 @@
     refreshAvailability();
     setInterval(() => { if (!document.hidden) refreshAvailability(); }, refreshMilliseconds);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshAvailability(); });
+
+    // Align the switch centre with Satellite 3's SVG arrow tip, including scrolling and pressed states.
+    const mixingSwitch = document.querySelector('.mixing-switch');
+    const thirdTriangle = document.querySelector('[data-background="c"] .triangle-art');
+    function alignMixingSwitch() {
+      const matrix = thirdTriangle.getScreenCTM();
+      if (matrix) {
+        const tip = new DOMPoint(235.37,138).matrixTransform(matrix);
+        mixingSwitch.style.top = tip.y + 'px';
+      }
+      requestAnimationFrame(alignMixingSwitch);
+    }
+    requestAnimationFrame(alignMixingSwitch);
   </script>
 </body>
 </html>
